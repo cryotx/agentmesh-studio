@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "voyage_planner",
+      "front_man": "trip_concierge",
+      "aliases": [
+        "voyage_planner",
+        "trip_concierge"
+      ],
+      "url": "voyage_planner"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

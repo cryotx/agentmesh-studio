@@ -1,0 +1,82 @@
+{
+  "brand": "AgentMesh Studio",
+  "networks": [
+    {
+      "name": "agentmesh_studio",
+      "front_man": "agentmesh_inspector",
+      "hocon": "./agentmesh_studio.network.json",
+      "description": "Inspect any Open Agentic Website, run Stage-1 conformance audits, visualize Neuro SAN agent topologies, and orchestrate cross-site multi-agent collaborations.",
+      "tags": [
+        "agentified-website",
+        "developer-tool",
+        "conformance-inspector",
+        "cross-site-sandbox"
+      ],
+      "sample_queries": [
+        "Inspect and audit this site's own agent-manifest.json for Stage 1 compliance.",
+        "List the built-in demo peer sites available in the Cross-Site Sandbox.",
+        "Run a cross-site collaboration between VoyageGrid, FinGuard, and ChronoSync for a 3-day Lisbon Tech Summit.",
+        "Inspect ./demos/voyage-planner/ and summarize its agents and grounded tools.",
+        "Reset the sandbox workspace state."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "open",
+    "deny_origins": [],
+    "note": "Inspects user-selected public Open Agentic Websites and built-in demo peers after explicit visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agentmesh_studio",
+    "front_man": "agentmesh_inspector",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#2563eb"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agentmesh_studio",
+        "front_man": "agentmesh_inspector",
+        "aliases": [
+          "agentmesh_studio",
+          "agentmesh_inspector"
+        ],
+        "url": "agentmesh_studio"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "inspect_manifest",
+      "validate_conformance",
+      "list_demo_peers",
+      "run_cross_site_demo",
+      "reset_sandbox_state"
+    ]
+  }
+}

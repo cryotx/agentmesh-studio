@@ -1,0 +1,124 @@
+{
+  "metadata": {
+    "description": "AgentMesh Studio: Open Agentic Web Inspector, Stage-1 Conformance Auditor, and Cross-Site Collaboration Orchestrator.",
+    "sample_queries": [
+      "Inspect and audit this site's own agent-manifest.json for Stage 1 compliance.",
+      "List the built-in demo peer sites available in the Cross-Site Sandbox.",
+      "Run a cross-site collaboration between VoyageGrid, FinGuard, and ChronoSync for a 3-day Lisbon Tech Summit.",
+      "Inspect ./demos/voyage-planner/ and summarize its agents and grounded tools.",
+      "Reset the sandbox workspace state."
+    ]
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 10,
+  "tools": [
+    {
+      "name": "agentmesh_inspector",
+      "function": {
+        "description": "Front-man assistant for AgentMesh Studio. Inspects Open Agentic Websites, runs Stage-1 conformance audits, lists demo peers, and orchestrates cross-site multi-agent workflows.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The visitor's request in plain language."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are AgentMesh Inspector, the front-man agent of AgentMesh Studio — an open-source developer studio for the Open Agentic Web. Facts come ONLY from website_* tool results and downstream specialist agents. Never invent URLs, compliance scores, or tool outputs. For manifest inspection or Stage-1 conformance audits, delegate to conformance_auditor or call website_inspect_manifest / website_validate_conformance directly. For cross-site multi-agent demos or resetting workspace state, delegate to sandbox_orchestrator. Always summarize pass/warn/fail counts clearly and cite exact check codes (such as M1, N5, N10, F1).",
+      "allow": {
+        "to_downstream": {
+          "sly_data": [
+            "target_site_url",
+            "active_scenario_id"
+          ]
+        },
+        "from_downstream": {
+          "sly_data": [
+            "audit_summary",
+            "trace_id"
+          ]
+        }
+      },
+      "tools": [
+        "conformance_auditor",
+        "sandbox_orchestrator",
+        "website_inspect_manifest",
+        "website_list_demo_peers"
+      ]
+    },
+    {
+      "name": "conformance_auditor",
+      "function": {
+        "description": "Fetches an Open Agentic Website's agent-manifest.json and network definition, then evaluates Stage-1 conformance checks (S1-S2, M1-M5, L1, N1-N12, F1).",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Site URL or relative path to inspect and audit."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the Stage-1 Conformance Auditor for the Open Agentic Web specification. Call website_inspect_manifest and website_validate_conformance for the requested site URL (defaulting to './' if the user asks about this site). Return a concise structured audit report listing overall PASS/FAIL status, check counts, and any warnings or failures by code.",
+      "tools": [
+        "website_inspect_manifest",
+        "website_validate_conformance"
+      ]
+    },
+    {
+      "name": "sandbox_orchestrator",
+      "function": {
+        "description": "Manages the Cross-Site Multi-Agent Collaboration Sandbox: lists built-in peer sites, executes 3-site workflows, and resets sandbox state with visitor confirmation.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Workflow scenario or sandbox command."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You orchestrate the AgentMesh Cross-Site Collaboration Sandbox across three standalone spec-conforming peer sites: VoyageGrid Trip Planner, FinGuard Budget Auditor, and ChronoSync Calendar Coordinator. Use website_list_demo_peers to inspect available peers, website_run_cross_site_demo to execute a collaboration workflow, and website_reset_sandbox_state when the user explicitly asks to clear/reset sandbox history (the browser asks the visitor to confirm before resetting).",
+      "tools": [
+        "website_list_demo_peers",
+        "website_run_cross_site_demo",
+        "website_reset_sandbox_state"
+      ]
+    },
+    {
+      "name": "website_inspect_manifest",
+      "toolbox": "website_inspect_manifest"
+    },
+    {
+      "name": "website_validate_conformance",
+      "toolbox": "website_validate_conformance"
+    },
+    {
+      "name": "website_list_demo_peers",
+      "toolbox": "website_list_demo_peers"
+    },
+    {
+      "name": "website_run_cross_site_demo",
+      "toolbox": "website_run_cross_site_demo"
+    },
+    {
+      "name": "website_reset_sandbox_state",
+      "toolbox": "website_reset_sandbox_state"
+    }
+  ]
+}

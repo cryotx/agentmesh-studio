@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "calendar_sync",
+      "front_man": "schedule_coordinator",
+      "aliases": [
+        "calendar_sync",
+        "schedule_coordinator"
+      ],
+      "url": "calendar_sync"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

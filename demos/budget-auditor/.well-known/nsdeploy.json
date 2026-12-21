@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "budget_auditor",
+      "front_man": "policy_auditor",
+      "aliases": [
+        "budget_auditor",
+        "policy_auditor"
+      ],
+      "url": "budget_auditor"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

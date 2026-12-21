@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "agentmesh_studio",
+      "front_man": "agentmesh_inspector",
+      "aliases": [
+        "agentmesh_studio",
+        "agentmesh_inspector"
+      ],
+      "url": "agentmesh_studio"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
