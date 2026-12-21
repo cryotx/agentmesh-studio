@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "agentmesh_studio",
+  "front_man": "agentmesh_inspector",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

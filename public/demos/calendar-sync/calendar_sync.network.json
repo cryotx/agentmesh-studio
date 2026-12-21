@@ -1,0 +1,92 @@
+{
+  "metadata": {
+    "description": "Check team calendar availability, resolve timezone clashes, and hold travel blocks.",
+    "sample_queries": [
+      "Find a conflict-free 3-day travel window in February 2027.",
+      "Reserve February 15-17, 2027 for Lisbon Tech Summit."
+    ]
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 8,
+  "tools": [
+    {
+      "name": "schedule_coordinator",
+      "function": {
+        "description": "Front-man agent for ChronoSync Schedule Coordinator. Check team calendar availability, resolve timezone clashes, and hold travel blocks.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Request in plain language."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are schedule_coordinator for ChronoSync Schedule Coordinator. Answer using only grounded website_* tools and delegate specialist calculations to conflict_resolver.",
+      "allow": {
+        "to_downstream": {
+          "sly_data": [
+            "trip_id",
+            "budget_cap_usd",
+            "date_window"
+          ]
+        },
+        "from_downstream": {
+          "sly_data": [
+            "quote_id",
+            "audit_status",
+            "hold_code"
+          ]
+        }
+      },
+      "tools": [
+        "conflict_resolver",
+        "website_check_availability",
+        "website_find_optimal_window",
+        "website_reserve_calendar_block"
+      ]
+    },
+    {
+      "name": "conflict_resolver",
+      "function": {
+        "description": "Specialist sub-agent for ChronoSync Schedule Coordinator.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Detailed task."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are conflict_resolver for ChronoSync Schedule Coordinator. Execute grounded website_* tools accurately and return concise factual JSON-ready summaries.",
+      "tools": [
+        "website_check_availability",
+        "website_find_optimal_window",
+        "website_reserve_calendar_block"
+      ]
+    },
+    {
+      "name": "website_check_availability",
+      "toolbox": "website_check_availability"
+    },
+    {
+      "name": "website_find_optimal_window",
+      "toolbox": "website_find_optimal_window"
+    },
+    {
+      "name": "website_reserve_calendar_block",
+      "toolbox": "website_reserve_calendar_block"
+    }
+  ]
+}

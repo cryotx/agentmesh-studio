@@ -1,0 +1,75 @@
+{
+  "brand": "FinGuard Policy & Budget Auditor",
+  "networks": [
+    {
+      "name": "budget_auditor",
+      "front_man": "policy_auditor",
+      "hocon": "./budget_auditor.network.json",
+      "description": "Audit corporate travel budgets against per-diem caps, hotel tiers, and approval thresholds.",
+      "tags": [
+        "agentified-website",
+        "agentmesh-demo-peer"
+      ],
+      "sample_queries": [
+        "Audit a $1,660 3-day Europe conference trip against company policy.",
+        "What is the maximum nightly hotel cap for Tier-1 cities?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Standalone demo peer for AgentMesh Studio cross-site collaboration."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "budget_auditor",
+    "front_man": "policy_auditor",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#10b981"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "budget_auditor",
+        "front_man": "policy_auditor",
+        "aliases": [
+          "budget_auditor",
+          "policy_auditor"
+        ],
+        "url": "budget_auditor"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "get_policy_rules",
+      "audit_trip_budget",
+      "approve_expense_hold"
+    ]
+  }
+}

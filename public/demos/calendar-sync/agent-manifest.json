@@ -1,0 +1,75 @@
+{
+  "brand": "ChronoSync Schedule Coordinator",
+  "networks": [
+    {
+      "name": "calendar_sync",
+      "front_man": "schedule_coordinator",
+      "hocon": "./calendar_sync.network.json",
+      "description": "Check team calendar availability, resolve timezone clashes, and hold travel blocks.",
+      "tags": [
+        "agentified-website",
+        "agentmesh-demo-peer"
+      ],
+      "sample_queries": [
+        "Find a conflict-free 3-day travel window in February 2027.",
+        "Reserve February 15-17, 2027 for Lisbon Tech Summit."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Standalone demo peer for AgentMesh Studio cross-site collaboration."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "calendar_sync",
+    "front_man": "schedule_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#8b5cf6"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "calendar_sync",
+        "front_man": "schedule_coordinator",
+        "aliases": [
+          "calendar_sync",
+          "schedule_coordinator"
+        ],
+        "url": "calendar_sync"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "check_availability",
+      "find_optimal_window",
+      "reserve_calendar_block"
+    ]
+  }
+}

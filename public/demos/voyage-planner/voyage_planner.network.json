@@ -1,0 +1,92 @@
+{
+  "metadata": {
+    "description": "Plan multi-day business & conference trips with grounded flight, hotel, and venue quotes.",
+    "sample_queries": [
+      "Draft a 3-day Lisbon Tech Summit itinerary under $1,800.",
+      "Compare Lisbon and Tokyo hotel rates for February 2027."
+    ]
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 8,
+  "tools": [
+    {
+      "name": "trip_concierge",
+      "function": {
+        "description": "Front-man agent for VoyageGrid Trip Planner. Plan multi-day business & conference trips with grounded flight, hotel, and venue quotes.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Request in plain language."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are trip_concierge for VoyageGrid Trip Planner. Answer using only grounded website_* tools and delegate specialist calculations to itinerary_builder.",
+      "allow": {
+        "to_downstream": {
+          "sly_data": [
+            "trip_id",
+            "budget_cap_usd",
+            "date_window"
+          ]
+        },
+        "from_downstream": {
+          "sly_data": [
+            "quote_id",
+            "audit_status",
+            "hold_code"
+          ]
+        }
+      },
+      "tools": [
+        "itinerary_builder",
+        "website_search_destinations",
+        "website_draft_itinerary",
+        "website_confirm_itinerary"
+      ]
+    },
+    {
+      "name": "itinerary_builder",
+      "function": {
+        "description": "Specialist sub-agent for VoyageGrid Trip Planner.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Detailed task."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are itinerary_builder for VoyageGrid Trip Planner. Execute grounded website_* tools accurately and return concise factual JSON-ready summaries.",
+      "tools": [
+        "website_search_destinations",
+        "website_draft_itinerary",
+        "website_confirm_itinerary"
+      ]
+    },
+    {
+      "name": "website_search_destinations",
+      "toolbox": "website_search_destinations"
+    },
+    {
+      "name": "website_draft_itinerary",
+      "toolbox": "website_draft_itinerary"
+    },
+    {
+      "name": "website_confirm_itinerary",
+      "toolbox": "website_confirm_itinerary"
+    }
+  ]
+}
